@@ -136,11 +136,6 @@
         </div>
         <div class="sub" id="widthProgress"></div>
         <div class="warn" id="widthWarn"></div>
-        <div class="row quick">
-          <button id="quickMinus">−0.1</button>
-          <button id="quickSame">同上</button>
-          <button id="quickPlus">＋0.1</button>
-        </div>
         <div class="keypad" id="widthKeypad"></div>
         <button class="primary" id="recordWidth">記錄並下一樁</button>
         <div class="row">
@@ -252,6 +247,7 @@ let S = load() || { road:"", step:"length", blockIdx:0, blocks:[newBlock()], las
 let widthEntry = "", warnArmed = false, stationEntry = "";
 // 舊版新工具資料遷移：stations/widths -> entries（同樁號可有多筆）
 S.blocks.forEach(b => {
+  if (b.interval !== 10 && b.interval !== 20) b.interval = 10;
   if (!Array.isArray(b.entries)) {
     b.entries = (b.stations || []).map((st, i) => ({ id: "m" + i + "-" + st, station: st, width: b.widths && b.widths[st] !== undefined ? b.widths[st] : null }));
     const seq0 = b.direction === "rev" ? [...b.entries].reverse() : b.entries;
@@ -371,7 +367,7 @@ function render(){
 
   $("totalDisplay").innerHTML = (b.totalEntry || "—") + " <small>m</small>";
   $("intervalChips").innerHTML = "";
-  [5, 10, 20].forEach(v => {
+  [10, 20].forEach(v => {
     const btn = document.createElement("button");
     btn.textContent = v + " m"; btn.className = b.interval === v ? "on" : "";
     btn.onclick = () => { b.interval = v; render(); };
@@ -391,8 +387,6 @@ function render(){
   const wv = widthValue(widthEntry);
   $("widthDisplay").textContent = wv === null ? "寬度 —" : wv.toFixed(1);
   const pw = prevWidth();
-  $("quickSame").textContent = pw === null ? "同上" : "同上 " + pw.toFixed(1);
-  ["quickSame","quickMinus","quickPlus"].forEach(id => $(id).disabled = pw === null);
   $("stationBar").innerHTML = "";
   seq.forEach(e => {
     const btn = document.createElement("button");
@@ -481,9 +475,6 @@ $("genStations").onclick = () => {
 $("dirFwd").onclick = () => { const b = B(); b.direction = "fwd"; if (!b.entries.some(e => e.width !== null)) b.curId = sequence(b)[0] ? sequence(b)[0].id : null; render(); };
 $("dirRev").onclick = () => { const b = B(); b.direction = "rev"; if (!b.entries.some(e => e.width !== null)) b.curId = sequence(b)[0] ? sequence(b)[0].id : null; render(); };
 $("recordWidth").onclick = () => recordWidthValue(widthValue(widthEntry));
-$("quickSame").onclick = () => recordWidthValue(prevWidth());
-$("quickMinus").onclick = () => recordWidthValue(Math.round((prevWidth() - 0.1) * 10) / 10);
-$("quickPlus").onclick = () => recordWidthValue(Math.round((prevWidth() + 0.1) * 10) / 10);
 $("undoWidth").onclick = () => {
   const b = B(), id = b.history.pop();
   if (id === undefined) return;
