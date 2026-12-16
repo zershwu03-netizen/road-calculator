@@ -71,6 +71,19 @@
   .sheet h2 { margin:2px 0 6px; font-size:23px; }
   .sheet .card { flex:1 1 auto; }
   .mhsummary { text-align:center; font-size:19px; font-weight:900; background:#fff8e6; border:2px solid #e3c878; border-radius:12px; padding:10px; margin-top:8px; font-variant-numeric:tabular-nums; }
+  .sheet .keypad button { min-height:0; }
+  .mhstation { display:flex; align-items:baseline; justify-content:center; gap:10px; }
+  .mhstation .num { font-size:38px; font-weight:900; line-height:1.1; font-variant-numeric:tabular-nums; }
+  .mhgrid { display:grid; gap:6px; margin-top:7px; }
+  .mhgrid button { min-height:44px; padding:2px; font-size:15px; font-weight:900; border:2px solid #b9c6d4; border-radius:11px; background:#fff; touch-action:none; white-space:nowrap; }
+  .mhgrid button.on { background:#1458a6; color:#fff; border-color:#1458a6; }
+  .mhpos { grid-template-columns:repeat(7,1fr); }
+  .mhunit { grid-template-columns:repeat(5,1fr); }
+  .mhsize { grid-template-columns:repeat(3,1fr); }
+  .mhsize button { font-size:17px; }
+  .mhrow { display:flex; gap:8px; margin-top:8px; }
+  .mhrow .primary { flex:2; margin-top:0; }
+  .mhrow .secondary { flex:1; margin-top:0; background:#fff; }
   .flash { animation:flash .35s; }
   @keyframes flash { 0% { background:#c9f2d7; } 100% { background:#fff; } }
   .smallrow { display:flex; gap:8px; margin-top:9px; }
@@ -198,41 +211,26 @@
   </div>
 </div>
 
-<!-- 人孔快速記錄 -->
+<!-- 人孔快速記錄（一頁完成） -->
 <div class="sheetback" id="mhSheetBack">
   <div class="sheet">
     <h2>記錄人孔</h2>
-    <div class="card" id="mhStep1">
-      <div class="label">樁號（測距輪讀數）</div>
-      <div class="bigdisplay" id="mhStationDisplay">—</div>
-      <div class="keypad" id="mhKeypad"></div>
-      <button class="primary" id="mhFastSave">用預設直接儲存</button>
-      <button class="secondary" id="mhToStep2">改方向／單位／尺寸 →</button>
-      <button class="secondary" id="mhCancel1" style="background:#fff">取消</button>
-    </div>
-    <div class="card hidden" id="mhStep2">
-      <div class="label">位置（左1＝左側 1 公尺）</div>
-      <div class="chips" id="mhSideChips"></div>
-      <div class="label" style="margin-top:16px">單位</div>
-      <div class="chips" id="mhUnitChips"></div>
-      <div style="flex:1"></div>
-      <button class="primary" id="mhToStep3">下一步：選尺寸</button>
-      <button class="secondary" id="mhBack1" style="background:#fff">← 回樁號</button>
-    </div>
-    <div class="card hidden" id="mhStep3">
-      <div class="label">尺寸（估的就好，點一個）</div>
-      <div class="chips" id="mhSizeChips"></div>
-      <div class="label" style="margin-top:16px">微調（每下 0.1）</div>
-      <div class="row">
+    <div class="card">
+      <div class="mhstation"><span class="label">樁號</span><span class="num" id="mhStationDisplay">—</span></div>
+      <div class="mhgrid mhpos" id="mhSideChips"></div>
+      <div class="mhgrid mhunit" id="mhUnitChips"></div>
+      <div class="mhgrid mhsize" id="mhSizeChips"></div>
+      <div class="smallrow">
         <button id="mhLenMinus">長 −</button>
         <button id="mhLenPlus">長 ＋</button>
         <button id="mhWidMinus">寬 −</button>
         <button id="mhWidPlus">寬 ＋</button>
       </div>
-      <div class="mhsummary" id="mhSummary"></div>
-      <div style="flex:1"></div>
-      <button class="primary" id="mhSave">儲存人孔</button>
-      <button class="secondary" id="mhBack2" style="background:#fff">← 回單位</button>
+      <div class="keypad" id="mhKeypad"></div>
+      <div class="mhrow">
+        <button class="secondary" id="mhCancel1">取消</button>
+        <button class="primary" id="mhSave">儲存</button>
+      </div>
     </div>
   </div>
 </div>
@@ -570,18 +568,14 @@ $("addBlock").onclick = () => {
 
 // 人孔
 function mhDefaultSize(unit){ return S.sizeByUnit[unit] || "0.4×0.6"; }
-function mhShowStep(n){
-  [1,2,3].forEach(i => $("mhStep" + i).classList.toggle("hidden", i !== n));
-}
 function openMh(){
   mhEntry = ""; mhSide = S.lastSide; mhUnit = S.lastUnit; mhSize = mhDefaultSize(mhUnit);
-  mhShowStep(1);
   $("mhSheetBack").classList.add("open");
   renderMhSheet();
 }
 function renderMhSheet(){
   $("mhStationDisplay").textContent = mhEntry || "—";
-  $("mhFastSave").textContent = "用預設 " + mhSide + " " + mhUnit + " " + mhSize.replace("×", " ") + " 直接儲存";
+  $("mhSave").textContent = "儲存 " + (mhEntry || "—") + " " + mhSide + " " + mhUnit + " " + mhSize.replace("×", " ");
   const mk = (el, items, cur, fn) => {
     el.innerHTML = "";
     items.forEach(it => {
@@ -594,7 +588,6 @@ function renderMhSheet(){
   mk($("mhSideChips"), SIDES, mhSide, v => { mhSide = v; renderMhSheet(); });
   mk($("mhUnitChips"), UNITS, mhUnit, v => { mhUnit = v; mhSize = mhDefaultSize(v); renderMhSheet(); });
   mk($("mhSizeChips"), SIZES, mhSize, v => { mhSize = v; renderMhSheet(); });
-  $("mhSummary").textContent = (mhEntry || "—") + " " + mhSide + " " + mhUnit + " " + mhSize.replace("×", " ");
 }
 function saveManhole(){
   const st = parseFloat(mhEntry);
@@ -607,15 +600,7 @@ function saveManhole(){
 $("mhOpen1").onclick = openMh;
 $("mhOpen2").onclick = openMh;
 $("mhCancel1").onclick = () => $("mhSheetBack").classList.remove("open");
-$("mhFastSave").onclick = saveManhole;
 $("mhSave").onclick = saveManhole;
-$("mhToStep2").onclick = () => {
-  if (mhEntry === "") { alert("先輸入人孔樁號"); return; }
-  mhShowStep(2); renderMhSheet();
-};
-$("mhToStep3").onclick = () => { mhShowStep(3); renderMhSheet(); };
-$("mhBack1").onclick = () => mhShowStep(1);
-$("mhBack2").onclick = () => mhShowStep(2);
 function adjustSize(which, delta){
   const parts = mhSize.split("×").map(Number);
   parts[which] = Math.max(0.1, Math.round((parts[which] + delta) * 10) / 10);
