@@ -64,7 +64,9 @@
   .stationbar button.done { background:#e3f4e9; border-color:#7fc79a; }
   .stationbar button.cur { border-color:#1458a6; box-shadow:0 0 0 2px #1458a6 inset; }
   .list { font-size:17px; line-height:1.65; font-variant-numeric:tabular-nums; overflow-y:auto; min-height:0; touch-action:pan-y; }
-  .list .del { float:right; border:0; background:#fdecec; color:#b00020; border-radius:8px; padding:5px 11px; font-weight:900; font-size:15px; }
+  .blockrow { display:flex; align-items:center; gap:8px; }
+  .blockrow .info { flex:1; min-width:0; }
+  .list .del { flex:0 0 auto; border:0; background:#fdecec; color:#b00020; border-radius:8px; padding:5px 11px; font-weight:900; font-size:15px; }
   pre { background:#101820; color:#eaf2fb; padding:13px; border-radius:12px; font-size:17px; line-height:1.6; overflow:auto; white-space:pre-wrap; margin:8px 0 0; min-height:0; touch-action:pan-y; }
   .sheetback { position:fixed; inset:0; background:rgba(0,0,0,.48); display:none; z-index:30; }
   .sheetback.open { display:block; }
@@ -533,7 +535,11 @@ function renderBlockList(){
   S.blocks.forEach((b, i) => {
     const div = document.createElement("div");
     const done = b.entries.filter(e => e.width !== null && e.width !== undefined).length;
-    div.textContent = "第" + (i + 1) + "塊　總長 " + (b.totalEntry || "—") + "　樁號 " + done + "/" + b.entries.length + "　人孔 " + b.manholes.length + " 蓋";
+    div.className = "blockrow";
+    const info = document.createElement("span");
+    info.className = "info";
+    info.textContent = "第" + (i + 1) + "塊　總長 " + (b.totalEntry || "—") + "　樁號 " + done + "/" + b.entries.length + "　人孔 " + b.manholes.length + " 蓋";
+    div.appendChild(info);
     div.style.cssText = "padding:13px 10px;border-bottom:1px solid #dde3ea;font-weight:" + (i === S.blockIdx ? "900" : "600");
     div.onclick = () => { S.blockIdx = i; widthEntry = ""; $("blockSheetBack").classList.remove("open"); render(); };
     if (S.blocks.length > 1) {
