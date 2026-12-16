@@ -11,6 +11,7 @@
 <link rel="apple-touch-icon" sizes="180x180" href="icon.png?v=2">
 <link rel="icon" href="icon.png?v=2">
 <title>現場量測</title>
+<meta name="app-version" content="20261216-2">
 <style>
   * { box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
   html, body { height:100%; margin:0; overflow:hidden; overscroll-behavior:none; }
@@ -229,6 +230,17 @@
 
 <script>
 "use strict";
+const APP_VERSION = "20261216-2";
+// GitHub Pages / iOS 主畫面 App 快取檢查：有新版自動重載，避免看到舊版
+fetch("index.html?check=" + Date.now(), { cache: "no-store" })
+  .then(r => r.text())
+  .then(t => {
+    const m = t.match(/name="app-version" content="([^"]+)"/);
+    if (m && m[1] !== APP_VERSION && !location.search.includes("v=" + m[1])) {
+      location.replace(location.pathname + "?v=" + m[1]);
+    }
+  })
+  .catch(() => {});
 const $ = id => document.getElementById(id);
 const UNITS = ["中華","台電","雨水","汙水","瓦斯","制水閥","消防","數位天空","格柵","其他"];
 const SIDES = ["左1","左2","左3","左4","右1","右2","右3"];
