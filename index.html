@@ -32,29 +32,30 @@
   main { flex:1 1 auto; min-height:0; display:flex; flex-direction:column; }
   section { flex:1 1 auto; min-height:0; display:flex; flex-direction:column; }
   .hidden { display:none !important; }
-  .card { background:#fff; border:1px solid #d7dee7; border-radius:16px; padding:12px; margin-top:10px; display:flex; flex-direction:column; min-height:0; }
+  .card { background:#fff; border:1px solid #d7dee7; border-radius:16px; padding:10px 12px; margin-top:8px; display:flex; flex-direction:column; min-height:0; }
   .grow { flex:1 1 auto; }
   .label { font-size:15px; font-weight:700; color:#445; }
-  .bigdisplay { font-size:46px; font-weight:900; text-align:center; padding:6px 2px 0; font-variant-numeric:tabular-nums; line-height:1.15; }
+  .bigdisplay { font-size:42px; font-weight:900; text-align:center; padding:2px 2px 0; font-variant-numeric:tabular-nums; line-height:1.15; }
   .bigdisplay small { font-size:19px; color:#667; }
   .spraymark { text-align:center; padding-top:4px; }
-  .spraymark .station { font-size:54px; font-weight:900; line-height:1.05; font-variant-numeric:tabular-nums; }
+  .spraymark .station { font-size:46px; font-weight:900; line-height:1.05; font-variant-numeric:tabular-nums; }
   .spraymark .line { height:5px; background:#111; border-radius:3px; margin:5px 18% 5px; }
-  .spraymark .width { font-size:46px; font-weight:900; line-height:1.05; color:#1458a6; font-variant-numeric:tabular-nums; }
+  .spraymark .width { font-size:40px; font-weight:900; line-height:1.05; color:#1458a6; font-variant-numeric:tabular-nums; }
   .sub { text-align:center; color:#556; font-size:15px; min-height:21px; margin-top:4px; }
   .warn { text-align:center; color:#b00020; font-weight:900; min-height:23px; font-size:16px; }
-  .keypad { display:grid; grid-template-columns:1fr 1fr 1fr; gap:8px; margin-top:8px; flex:1 1 auto; }
-  .keypad button { min-height:52px; font-size:27px; font-weight:900; border:1px solid #c4cfdb; border-radius:14px; background:#fbfcfe; touch-action:none; user-select:none; -webkit-user-select:none; }
+  .keypad { display:grid; grid-template-columns:1fr 1fr 1fr; grid-auto-rows:1fr; gap:8px; margin-top:8px; flex:1 1 auto; min-height:0; }
+  main .keypad button { min-height:0; }
+  .keypad button { min-height:46px; font-size:27px; font-weight:900; border:1px solid #c4cfdb; border-radius:14px; background:#fbfcfe; touch-action:none; user-select:none; -webkit-user-select:none; }
   .keypad button:active { background:#dbe9f7; }
-  .primary { width:100%; min-height:64px; margin-top:10px; font-size:21px; font-weight:900; color:#fff; background:#178a4c; border:0; border-radius:14px; touch-action:none; }
-  .secondary { width:100%; min-height:56px; margin-top:9px; font-size:18px; font-weight:900; color:#1458a6; background:#e8f1fb; border:2px solid #9dbfdd; border-radius:14px; touch-action:none; }
+  .primary { width:100%; min-height:60px; margin-top:10px; font-size:21px; font-weight:900; color:#fff; background:#178a4c; border:0; border-radius:14px; touch-action:none; }
+  .secondary { width:100%; min-height:50px; margin-top:9px; font-size:18px; font-weight:900; color:#1458a6; background:#e8f1fb; border:2px solid #9dbfdd; border-radius:14px; touch-action:none; }
   .row { display:flex; gap:8px; margin-top:9px; }
-  .row button { flex:1; min-height:54px; font-size:17px; font-weight:900; border-radius:13px; border:2px solid #b9c6d4; background:#fff; touch-action:none; }
+  .row button { flex:1; min-height:50px; font-size:17px; font-weight:900; border-radius:13px; border:2px solid #b9c6d4; background:#fff; touch-action:none; }
   .row button.on { background:#1458a6; color:#fff; border-color:#1458a6; }
-  .quick button { min-height:62px; font-size:19px; background:#fff8e6; border-color:#e3c878; }
+  .quick button { min-height:56px; font-size:19px; background:#fff8e6; border-color:#e3c878; }
   .quick button:disabled { opacity:.38; }
   .chips { display:flex; flex-wrap:wrap; gap:8px; margin-top:8px; }
-  .chips button { min-height:52px; padding:8px 15px; font-size:18px; font-weight:900; border:2px solid #b9c6d4; border-radius:99px; background:#fff; touch-action:none; }
+  .chips button { min-height:48px; padding:8px 15px; font-size:18px; font-weight:900; border:2px solid #b9c6d4; border-radius:99px; background:#fff; touch-action:none; }
   .chips button.on { background:#1458a6; color:#fff; border-color:#1458a6; }
   .stationbar { display:flex; gap:7px; margin-top:9px; overflow-x:auto; overflow-y:hidden; padding-bottom:2px; touch-action:pan-x; scrollbar-width:none; }
   .stationbar::-webkit-scrollbar { display:none; }
@@ -127,9 +128,10 @@
         <div class="keypad" id="widthKeypad"></div>
         <button class="primary" id="recordWidth">記錄並下一樁</button>
         <div class="row">
-          <button id="undoWidth">復原上一筆</button>
-          <button id="mhOpen2">＋ 人孔</button>
-          <button id="goFinish">完成</button>
+          <button id="undoWidth">復原</button>
+          <button id="addStationBtn">＋加測樁號</button>
+          <button id="dupStationBtn">同樁第二寬</button>
+          <button id="mhOpen2">＋人孔</button>
         </div>
         <div class="stationbar" id="stationBar"></div>
       </div>
@@ -181,6 +183,21 @@
   </div>
 </div>
 
+<!-- 加測樁號 -->
+<div class="sheetback" id="stationSheetBack">
+  <div class="sheet">
+    <h2>加測不規律樁號</h2>
+    <div class="card">
+      <div class="label">樁號（例 123.3）</div>
+      <div class="bigdisplay" id="stationEntryDisplay">—</div>
+      <div class="keypad" id="stationKeypad"></div>
+      <button class="primary" id="stationSave">加入並量這個樁號</button>
+      <button class="secondary" id="stationDelete" style="background:#fff;color:#b00020;border-color:#e5a3a3">刪除目前樁號</button>
+      <button class="secondary" id="stationCancel" style="background:#fff">取消</button>
+    </div>
+  </div>
+</div>
+
 <!-- 人孔快速記錄 -->
 <div class="sheetback" id="mhSheetBack">
   <div class="sheet">
@@ -228,7 +245,7 @@ const SIDES = ["左1","左2","左3","中間","右1","右2","右3"];
 const SIZES = ["0.3×0.3","0.4×0.4","0.4×0.6","0.6×0.6","0.6×0.8","0.8×0.8"];
 const STORE_KEY = "road_field_v2";
 
-function newBlock(){ return { totalEntry:"", interval:10, stations:[], widths:{}, direction:"rev", curIdx:0, history:[], manholes:[] }; }
+function newBlock(){ return { totalEntry:"", interval:10, entries:[], direction:"rev", curId:null, history:[], manholes:[] }; }
 function load(){
   try {
     const s = JSON.parse(localStorage.getItem(STORE_KEY));
@@ -237,7 +254,16 @@ function load(){
   return null;
 }
 let S = load() || { road:"", step:"length", blockIdx:0, blocks:[newBlock()], lastSide:"左1", lastUnit:"中華", sizeByUnit:{} };
-let widthEntry = "", warnArmed = false;
+let widthEntry = "", warnArmed = false, stationEntry = "";
+// 舊版新工具資料遷移：stations/widths -> entries（同樁號可有多筆）
+S.blocks.forEach(b => {
+  if (!Array.isArray(b.entries)) {
+    b.entries = (b.stations || []).map((st, i) => ({ id: "m" + i + "-" + st, station: st, width: b.widths && b.widths[st] !== undefined ? b.widths[st] : null }));
+    const seq0 = b.direction === "rev" ? [...b.entries].reverse() : b.entries;
+    b.curId = seq0[Math.min(b.curIdx || 0, Math.max(seq0.length - 1, 0))] ? seq0[Math.min(b.curIdx || 0, Math.max(seq0.length - 1, 0))].id : null;
+    delete b.stations; delete b.widths; delete b.curIdx;
+  }
+});
 let mhEntry = "", mhSide = S.lastSide, mhUnit = S.lastUnit, mhSize = "0.4×0.6";
 
 function B(){ return S.blocks[S.blockIdx]; }
@@ -288,18 +314,31 @@ function widthValue(entry){
   return parseFloat(entry.slice(0, -1) + "." + entry.slice(-1));
 }
 function fmt(n){ return Number.isInteger(n) ? String(n) : String(parseFloat(n.toFixed(2))); }
-function sequence(b){ return b.direction === "rev" ? [...b.stations].reverse() : [...b.stations]; }
-function curStation(){ const seq = sequence(B()); return seq.length ? seq[Math.min(B().curIdx, seq.length - 1)] : null; }
+function sequence(b){ return b.direction === "rev" ? [...b.entries].reverse() : [...b.entries]; }
+function curEntry(){ return B().entries.find(e => e.id === B().curId) || sequence(B())[0] || null; }
 function prevWidth(){
-  const b = B(), seq = sequence(b);
-  for (let i = b.curIdx - 1; i >= 0; i--) if (b.widths[seq[i]] !== undefined) return b.widths[seq[i]];
+  const b = B(), seq = sequence(b), cur = curEntry();
+  const idx = cur ? seq.findIndex(e => e.id === cur.id) : 0;
+  for (let i = idx - 1; i >= 0; i--) if (seq[i].width !== null && seq[i].width !== undefined) return seq[i].width;
   return null;
+}
+function insertEntry(b, station){
+  const entry = { id: Date.now() + "-" + Math.random().toString(36).slice(2, 7), station: station, width: null };
+  const dupIdx = b.entries.map((e, i) => e.station === station ? i : -1).filter(i => i >= 0);
+  let pos;
+  if (dupIdx.length) pos = b.direction === "rev" ? dupIdx[0] : dupIdx[dupIdx.length - 1] + 1;
+  else {
+    pos = b.entries.findIndex(e => e.station > station);
+    if (pos === -1) pos = b.entries.length;
+  }
+  b.entries.splice(pos, 0, entry);
+  return entry;
 }
 function blockArea(b){
   let total = 0;
-  for (let i = 1; i < b.stations.length; i++) {
-    const a = b.widths[b.stations[i-1]], c = b.widths[b.stations[i]];
-    if (a !== undefined && c !== undefined) total += (b.stations[i] - b.stations[i-1]) * (a + c) / 2;
+  for (let i = 1; i < b.entries.length; i++) {
+    const a = b.entries[i-1], c = b.entries[i];
+    if (a.width !== null && c.width !== null) total += (c.station - a.station) * (a.width + c.width) / 2;
   }
   return total;
 }
@@ -309,10 +348,10 @@ function widthText(){
   if (S.road) lines.push(S.road);
   const multi = S.blocks.length > 1;
   S.blocks.forEach((b, i) => {
-    const rows = b.stations.filter(s => b.widths[s] !== undefined);
+    const rows = b.entries.filter(e => e.width !== null && e.width !== undefined);
     if (!rows.length) return;
     if (multi) lines.push("第" + (i + 1) + "塊");
-    rows.forEach(s => lines.push(fmt(s) + "/" + b.widths[s].toFixed(1)));
+    rows.forEach(e => lines.push(fmt(e.station) + "/" + e.width.toFixed(1)));
   });
   return lines.length > (S.road ? 1 : 0) ? lines.join("\n") : "";
 }
@@ -347,11 +386,11 @@ function render(){
 
   $("dirFwd").className = b.direction === "fwd" ? "on" : "";
   $("dirRev").className = b.direction === "rev" ? "on" : "";
-  const seq = sequence(b), st = curStation();
-  const done = b.stations.filter(s => b.widths[s] !== undefined).length;
-  $("curStation").textContent = st === null ? "尚無樁號" : fmt(st);
-  $("widthProgress").textContent = b.stations.length
-    ? "第" + (S.blockIdx + 1) + "塊　已記錄 " + done + " / " + b.stations.length + " 樁" +
+  const seq = sequence(b), cur = curEntry();
+  const done = b.entries.filter(e => e.width !== null && e.width !== undefined).length;
+  $("curStation").textContent = cur === null ? "尚無樁號" : fmt(cur.station);
+  $("widthProgress").textContent = b.entries.length
+    ? "第" + (S.blockIdx + 1) + "塊　已記錄 " + done + " / " + b.entries.length + " 樁" +
       (prevWidth() !== null ? "　上筆寬度 " + prevWidth().toFixed(1) : "")
     : "先回第 1 步輸入總長度";
   const wv = widthValue(widthEntry);
@@ -360,13 +399,13 @@ function render(){
   $("quickSame").textContent = pw === null ? "同上" : "同上 " + pw.toFixed(1);
   ["quickSame","quickMinus","quickPlus"].forEach(id => $(id).disabled = pw === null);
   $("stationBar").innerHTML = "";
-  seq.forEach((s, i) => {
+  seq.forEach(e => {
     const btn = document.createElement("button");
-    btn.textContent = fmt(s) + (b.widths[s] !== undefined ? "／" + b.widths[s].toFixed(1) : "");
-    btn.className = (b.widths[s] !== undefined ? "done " : "") + (i === b.curIdx ? "cur" : "");
-    btn.onclick = () => { b.curIdx = i; widthEntry = ""; warnArmed = false; $("widthWarn").textContent = ""; render(); };
+    btn.textContent = fmt(e.station) + (e.width !== null && e.width !== undefined ? "／" + e.width.toFixed(1) : "");
+    btn.className = (e.width !== null && e.width !== undefined ? "done " : "") + (cur && e.id === cur.id ? "cur" : "");
+    btn.onclick = () => { b.curId = e.id; widthEntry = e.width !== null && e.width !== undefined ? String(Math.round(e.width * 10)) : ""; warnArmed = false; $("widthWarn").textContent = ""; render(); };
     $("stationBar").appendChild(btn);
-    if (i === b.curIdx) setTimeout(() => btn.scrollIntoView({ inline:"center", block:"nearest" }), 0);
+    if (cur && e.id === cur.id) setTimeout(() => btn.scrollIntoView({ inline:"center", block:"nearest" }), 0);
   });
 
   renderFinish();
@@ -377,10 +416,10 @@ function renderFinish(){
   let html = (S.road || "（未填路名）") + "<br>";
   let missingAll = [];
   S.blocks.forEach((b, i) => {
-    const done = b.stations.filter(s => b.widths[s] !== undefined).length;
-    const missing = b.stations.filter(s => b.widths[s] === undefined);
-    if (missing.length) missingAll.push("第" + (i + 1) + "塊：" + missing.map(fmt).join("、"));
-    html += "第" + (i + 1) + "塊　樁號 " + done + "/" + b.stations.length +
+    const done = b.entries.filter(e => e.width !== null && e.width !== undefined).length;
+    const missing = b.entries.filter(e => e.width === null || e.width === undefined);
+    if (missing.length) missingAll.push("第" + (i + 1) + "塊：" + missing.map(e => fmt(e.station)).join("、"));
+    html += "第" + (i + 1) + "塊　樁號 " + done + "/" + b.entries.length +
             "　面積約 " + blockArea(b).toFixed(2) + " m²　人孔 " + b.manholes.length + " 蓋<br>";
   });
   $("summary").innerHTML = html;
@@ -389,8 +428,8 @@ function renderFinish(){
 }
 
 function recordWidthValue(v){
-  const b = B(), st = curStation();
-  if (st === null || v === null || !(v > 0) || v > 60) { $("widthWarn").textContent = "寬度不對，再確認一下"; return; }
+  const b = B(), cur = curEntry();
+  if (cur === null || v === null || !(v > 0) || v > 60) { $("widthWarn").textContent = "寬度不對，再確認一下"; return; }
   const pw = prevWidth();
   if (pw !== null && Math.abs(v - pw) > 3 && !warnArmed) {
     warnArmed = true;
@@ -400,16 +439,16 @@ function recordWidthValue(v){
     return;
   }
   warnArmed = false; $("widthWarn").textContent = "";
-  b.widths[st] = Math.round(v * 10) / 10;
-  b.history.push(st);
+  cur.width = Math.round(v * 10) / 10;
+  b.history.push(cur.id);
   widthEntry = "";
   const seq = sequence(b);
-  let next = b.curIdx + 1;
-  while (next < seq.length && b.widths[seq[next]] !== undefined) next++;
+  let next = seq.findIndex(e => e.id === cur.id) + 1;
+  while (next < seq.length && seq[next].width !== null && seq[next].width !== undefined) next++;
   if (next >= seq.length) {
-    const firstMissing = seq.findIndex(s => b.widths[s] === undefined);
-    if (firstMissing === -1) S.step = "finish"; else b.curIdx = firstMissing;
-  } else b.curIdx = next;
+    const firstMissing = seq.find(e => e.width === null || e.width === undefined);
+    if (!firstMissing) S.step = "finish"; else b.curId = firstMissing.id;
+  } else b.curId = seq[next].id;
   beep();
   const card = $("widthCard"); card.classList.remove("flash"); void card.offsetWidth; card.classList.add("flash");
   render();
@@ -425,6 +464,7 @@ $("road").addEventListener("input", e => { S.road = e.target.value.trim(); save(
 makeKeypad($("totalKeypad"), k => { B().totalEntry = applyKey(B().totalEntry, k); render(); });
 makeKeypad($("widthKeypad"), k => { widthEntry = applyKey(widthEntry, k); warnArmed = false; $("widthWarn").textContent = ""; render(); });
 makeKeypad($("mhKeypad"), k => { mhEntry = applyKey(mhEntry, k); renderMhSheet(); });
+makeKeypad($("stationKeypad"), k => { stationEntry = applyKey(stationEntry, k); $("stationEntryDisplay").textContent = stationEntry || "—"; });
 
 $("genStations").onclick = () => {
   const b = B(), total = parseFloat(b.totalEntry);
@@ -432,34 +472,75 @@ $("genStations").onclick = () => {
   const sts = [];
   for (let s = 0; s < total - 1e-9; s += b.interval) sts.push(Math.round(s * 100) / 100);
   sts.push(Math.round(total * 100) / 100);
-  const keep = {};
-  sts.forEach(s => { if (b.widths[s] !== undefined) keep[s] = b.widths[s]; });
-  b.stations = sts; b.widths = keep; b.history = []; b.curIdx = 0;
+  const irregular = b.entries.filter(e => !sts.includes(e.station));
+  const dupCount = b.entries.length - new Set(b.entries.map(e => e.station)).size;
+  if ((irregular.length || dupCount) && !confirm("重新產生樁號會移除已加測的不規律樁號和同樁第二寬，確定？")) return;
+  const oldByStation = {};
+  b.entries.forEach(e => { (oldByStation[e.station] = oldByStation[e.station] || []).push(e.width); });
+  b.entries = sts.map((st, i) => ({ id: "g" + i + "-" + st, station: st, width: oldByStation[st] && oldByStation[st].length ? oldByStation[st].shift() : null }));
+  b.history = [];
+  b.curId = sequence(b)[0] ? sequence(b)[0].id : null;
   S.step = "width";
   wakeLock(); beep(); render();
 };
-$("dirFwd").onclick = () => { B().direction = "fwd"; B().curIdx = 0; render(); };
-$("dirRev").onclick = () => { B().direction = "rev"; B().curIdx = 0; render(); };
+$("dirFwd").onclick = () => { const b = B(); b.direction = "fwd"; if (!b.entries.some(e => e.width !== null)) b.curId = sequence(b)[0] ? sequence(b)[0].id : null; render(); };
+$("dirRev").onclick = () => { const b = B(); b.direction = "rev"; if (!b.entries.some(e => e.width !== null)) b.curId = sequence(b)[0] ? sequence(b)[0].id : null; render(); };
 $("recordWidth").onclick = () => recordWidthValue(widthValue(widthEntry));
 $("quickSame").onclick = () => recordWidthValue(prevWidth());
 $("quickMinus").onclick = () => recordWidthValue(Math.round((prevWidth() - 0.1) * 10) / 10);
 $("quickPlus").onclick = () => recordWidthValue(Math.round((prevWidth() + 0.1) * 10) / 10);
 $("undoWidth").onclick = () => {
-  const b = B(), st = b.history.pop();
-  if (st === undefined) return;
-  delete b.widths[st];
-  b.curIdx = sequence(b).indexOf(st);
+  const b = B(), id = b.history.pop();
+  if (id === undefined) return;
+  const e = b.entries.find(x => x.id === id);
+  if (e) { e.width = null; b.curId = e.id; }
   widthEntry = ""; S.step = "width"; render();
 };
-$("goFinish").onclick = () => { S.step = "finish"; render(); };
+$("addStationBtn").onclick = () => {
+  stationEntry = "";
+  $("stationEntryDisplay").textContent = "—";
+  $("stationSheetBack").classList.add("open");
+};
+$("stationCancel").onclick = () => $("stationSheetBack").classList.remove("open");
+$("stationSave").onclick = () => {
+  const st = parseFloat(stationEntry);
+  if (stationEntry === "" || !(st >= 0)) { alert("先輸入樁號"); return; }
+  const e = insertEntry(B(), Math.round(st * 100) / 100);
+  B().curId = e.id;
+  widthEntry = ""; warnArmed = false; $("widthWarn").textContent = "";
+  $("stationSheetBack").classList.remove("open");
+  beep(); render();
+};
+$("stationDelete").onclick = () => {
+  const b = B(), cur = curEntry();
+  if (!cur) return;
+  if (!confirm("刪除目前樁號 " + fmt(cur.station) + " 這一筆？")) return;
+  b.entries = b.entries.filter(e => e.id !== cur.id);
+  b.history = b.history.filter(id => id !== cur.id);
+  const seq = sequence(b);
+  const next = seq.find(e => e.width === null || e.width === undefined) || seq[0];
+  b.curId = next ? next.id : null;
+  $("stationSheetBack").classList.remove("open");
+  render();
+};
+$("dupStationBtn").onclick = () => {
+  const b = B();
+  const lastId = b.history[b.history.length - 1];
+  const base = b.entries.find(e => e.id === lastId) || curEntry();
+  if (!base) { alert("尚無樁號"); return; }
+  const e = insertEntry(b, base.station);
+  b.curId = e.id;
+  widthEntry = ""; warnArmed = false; $("widthWarn").textContent = "";
+  beep(); render();
+};
 
 // 區塊
 function renderBlockList(){
   $("blockList").innerHTML = "";
   S.blocks.forEach((b, i) => {
     const div = document.createElement("div");
-    const done = b.stations.filter(s => b.widths[s] !== undefined).length;
-    div.textContent = "第" + (i + 1) + "塊　總長 " + (b.totalEntry || "—") + "　樁號 " + done + "/" + b.stations.length + "　人孔 " + b.manholes.length + " 蓋";
+    const done = b.entries.filter(e => e.width !== null && e.width !== undefined).length;
+    div.textContent = "第" + (i + 1) + "塊　總長 " + (b.totalEntry || "—") + "　樁號 " + done + "/" + b.entries.length + "　人孔 " + b.manholes.length + " 蓋";
     div.style.cssText = "padding:13px 10px;border-bottom:1px solid #dde3ea;font-weight:" + (i === S.blockIdx ? "900" : "600");
     div.onclick = () => { S.blockIdx = i; widthEntry = ""; $("blockSheetBack").classList.remove("open"); render(); };
     if (S.blocks.length > 1) {
